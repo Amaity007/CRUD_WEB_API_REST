@@ -15,7 +15,7 @@ namespace CRUD_WEB_API_REST.Controllers
     public class EmployeeController : ApiController
     {
         private readonly IEmployeeDAO dao = ObjectFactory.GetEmployeeDAO();
-
+        //TO DO: Secure this api through Authententication and Developer Id system.
         [HttpGet]
         [Route("")]
         public async Task<IEnumerable<Employee>> GetAll()
@@ -69,7 +69,7 @@ namespace CRUD_WEB_API_REST.Controllers
             {
                 return Ok(new {success = true, message = "Employee deleted successfully."});
             }
-            return BadRequest("Delete Failed");
+            return BadRequest("Delete Failed.");
         }
     }
 }
